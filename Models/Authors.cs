@@ -10,7 +10,7 @@ public class Authors
     public string FirstName { get; set; } = "";
     [Required, StringLength(80), Display(Name = "Nume")]
     public string LastName { get; set; } = "";
-    [NotMapped]
+    [NotMapped, Display(Name = "Nume complet")]
     public string FullName => $"{FirstName} {LastName}";
     public ICollection<Book> Books { get; set; } = new List<Book>();
 }

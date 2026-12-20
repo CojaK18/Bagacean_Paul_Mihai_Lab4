@@ -31,6 +31,6 @@ public class DeleteModel(LibraryContext db) : PageModel
         }
         db.Publisher.Remove(item);
         await db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToPage("Index", new { id = (int?)null });
     }
 }

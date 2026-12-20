@@ -33,3 +33,9 @@ button.danger { background:#a03520; color:white }
 fieldset { border:1px solid #acbdb4; border-radius:6px; margin:1rem 0 }
 fieldset label { font-weight:400; cursor:pointer; padding:.25rem }
 .panel input[type=checkbox] { width:1rem; height:1rem; display:inline; margin:0 .4rem 0 0; accent-color:#176454 }
+
+.selected { background:#deefe6; box-shadow:inset 4px 0 #176454 }
+#carti { margin-top:2rem; scroll-margin-top:1rem }
+#carti td:last-child { text-align:left }
+th a { white-space:nowrap }
+input[type=search] { flex:1; min-width:14rem }

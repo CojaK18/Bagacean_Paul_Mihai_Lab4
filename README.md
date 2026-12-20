@@ -1,4 +1,4 @@
-# Biblioteca · Laboratorul 3
+# Biblioteca · Laboratorul 4
 
 Aplicație ASP.NET Core Razor Pages pentru administrarea cărților, autorilor și editurilor. Proiect realizat de Bagacean Paul Mihai.
 
@@ -8,16 +8,16 @@ Instalează SDK-ul .NET 10 și SQL Server Express LocalDB. Deschide soluția `Ba
 
 ```powershell
 dotnet restore
-dotnet run --urls http://localhost:5143
+dotnet run --urls http://localhost:5144
 ```
 
-Deschide [catalogul](http://localhost:5143/Books). La prima rulare, Entity Framework Core creează baza de date `Bagacean_Paul_Mihai_Lab4` pe instanța `(localdb)\MSSQLLocalDB` și aplică automat migrările. Pentru altă instanță SQL Server, configurează variabila de mediu `ConnectionStrings__Library` înainte de pornire.
+Deschide [catalogul](http://localhost:5144/Books). La prima rulare, Entity Framework Core creează baza de date `Bagacean_Paul_Mihai_Lab4` pe instanța `(localdb)\MSSQLLocalDB` și aplică automat migrările. Pentru altă instanță SQL Server, configurează variabila de mediu `ConnectionStrings__Library` înainte de pornire.
 
-## Verificarea laboratorului 3
+## Verificarea laboratorului 4
 
-1. Deschide pagina principală. Catalogul afișează titlul, autorul, editura, data, prețul și categoriile fiecărei cărți.
-2. La *Solenoid*, apasă **Editează**. Sunt bifate **Literatură română** și **Fantastic**. Modifică selecția, salvează și verifică pagina **Detalii**.
-3. Cartea nouă, *Mântuitorul Dunei*, aparține categoriei **Science-fiction**. Creează încă o carte și bifează una sau mai multe categorii.
-4. În **Categorii** poți adăuga, consulta, modifica și șterge categorii. Pentru a șterge o categorie folosită, debifeaz-o întâi la cărțile asociate.
+- În [Categorii](http://localhost:5144/Categories), selectează **Science-fiction**. Tabelul de sub listă afișează *Dune* și *Mântuitorul Dunei*, ambele de Frank Herbert. Selectează **Istorie** pentru a verifica o categorie fără cărți.
+- În [Edituri](http://localhost:5144/Publishers), selectează **Humanitas**. Vei vedea *Solenoid* de Mircea Cărtărescu. Apasă pe titlu pentru detalii.
+- În [Cărți](http://localhost:5144/Books), apasă de două ori pe **Titlu** sau **Autor** pentru a schimba ordinea de sortare. Săgeata indică direcția curentă.
+- Caută după titlu, prenume, nume sau numele complet. Filtrul de autor și textul căutat se păstrează la sortare. **Resetează** afișează din nou tot catalogul.
 
-Migrarea `BookCategoryModif` adaugă tabelele Category și BookCategory. Indexul unic pe perechea BookID și CategoryID împiedică asocierile duplicate. Datele de publicare și prețurile sunt exemple de laborator.
+Paginile de categorii și edituri folosesc modele de vizualizare separate. Interogările încarcă autorii doar pentru cărțile selecției curente. Sunt păstrate funcțiile de administrare și categoriile multiple din laboratorul 3. Prețurile și datele de publicare sunt exemple.

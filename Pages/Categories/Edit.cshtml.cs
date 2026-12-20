@@ -30,6 +30,6 @@ public class EditModel(LibraryContext db) : PageModel
             return Page();
         }
         await db.SaveChangesAsync();
-        return RedirectToPage("Index");
+        return RedirectToPage("Index", new { id = (int?)null });
     }
 }

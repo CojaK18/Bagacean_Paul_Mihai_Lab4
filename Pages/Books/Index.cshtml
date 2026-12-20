@@ -3,16 +3,21 @@
 @{ ViewData["Title"] = "Cărți"; }
 <div class="bar"><h1>Cărți</h1><a class="button" asp-page="Create">Adaugă carte</a></div>
 <form method="get" class="bar">
+    <label asp-for="SearchString">Titlu sau autor</label>
+    <input type="search" asp-for="SearchString" placeholder="Ex. Dune sau Frank Herbert" />
+    <input type="hidden" asp-for="SortOrder" />
     <label asp-for="AuthorID">Autor</label>
     <select asp-for="AuthorID" asp-items="Model.Authors"><option value="">Toți autorii</option></select>
-    <button>Filtrează</button>
+    <button>Caută</button>
     <a asp-page="Index">Resetează</a>
 </form>
 <div class="scroll">
 <table>
 <thead><tr>
-    <th>@Html.DisplayNameFor(m => m.Items[0].Title)</th>
-    <th>@Html.DisplayNameFor(m => m.Items[0].AuthorID)</th>
+    <th><a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort"
+        asp-route-searchString="@Model.SearchString" asp-route-authorID="@Model.AuthorID">Titlu @(Model.SortOrder == "title_desc" ? "↓" : Model.SortOrder is "author" or "author_desc" ? "↕" : "↑")</a></th>
+    <th><a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort"
+        asp-route-searchString="@Model.SearchString" asp-route-authorID="@Model.AuthorID">Autor @(Model.SortOrder == "author_desc" ? "↓" : Model.SortOrder == "author" ? "↑" : "↕")</a></th>
     <th>@Html.DisplayNameFor(m => m.Items[0].PublisherID)</th>
     <th>@Html.DisplayNameFor(m => m.Items[0].PublishingDate)</th>
     <th>@Html.DisplayNameFor(m => m.Items[0].Price)</th>

@@ -2,7 +2,11 @@ using Bagacean_Paul_Mihai_Lab4.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddRazorPages(options => options.Conventions.AddPageRoute("/Books/Index", ""));
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AddPageRoute("/Books/Index", "");
+    options.Conventions.AddPageRoute("/Categories/Index", "Views/Categories/Index/{id:int?}");
+});
 builder.Services.AddDbContext<LibraryContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Library")));
 
